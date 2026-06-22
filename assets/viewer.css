@@ -312,37 +312,72 @@ body.loading {
   color: white;
 }
 
-.loading-logo {
-  width: 100px;
-  height: 100px;
-  object-fit: contain;
-  margin-bottom: 30px;
-  animation: pulse 2s ease-in-out infinite;
+/* حاوية الشعار + الحلقة الدوّارة */
+.loading-logo-wrap {
+  position: relative;
+  width: 184px;
+  height: 184px;
+  margin: 0 auto 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-.loading-spinner {
-  width: 50px;
-  height: 50px;
-  border: 4px solid rgba(255, 255, 255, 0.2);
-  border-top-color: var(--accent-blue);
+.loading-logo {
+  width: 104px;
+  height: 104px;
+  object-fit: contain;
+  z-index: 1;
+  filter: drop-shadow(0 8px 22px rgba(0, 0, 0, 0.4));
+  animation: logoBreathe 2.2s ease-in-out infinite;
+}
+
+/* حلقة دوّارة بألوان هوية HRSD حول الشعار */
+.loading-ring {
+  position: absolute;
+  inset: 0;
   border-radius: 50%;
-  margin: 0 auto 20px;
-  animation: spin 1s linear infinite;
+  border: 4px solid rgba(255, 255, 255, 0.07);
+  border-top-color: var(--brand-orange);
+  border-right-color: var(--brand-yellow);
+  border-bottom-color: var(--brand-green);
+  border-left-color: var(--brand-teal);
+  animation: spin 2.6s linear infinite;
 }
 
 .loading-content p {
-  font-family: fr;
-  font-size: 18px;
-  color: rgba(255, 255, 255, 0.9);
+  font-family: b, "Segoe UI", Tahoma, sans-serif;
+  font-size: 19px;
+  letter-spacing: 0.3px;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+/* نقاط متحرّكة بعد نص التحميل */
+.loading-dots::after {
+  content: '';
+  animation: loadingDots 1.4s steps(1, end) infinite;
 }
 
 @keyframes spin {
   to { transform: rotate(360deg); }
 }
 
+@keyframes logoBreathe {
+  0%, 100% { transform: scale(1); opacity: 0.9; }
+  50% { transform: scale(1.09); opacity: 1; }
+}
+
 @keyframes pulse {
   0%, 100% { transform: scale(1); opacity: 1; }
   50% { transform: scale(1.1); opacity: 0.8; }
+}
+
+@keyframes loadingDots {
+  0%   { content: ''; }
+  25%  { content: ' .'; }
+  50%  { content: ' ..'; }
+  75%  { content: ' ...'; }
+  100% { content: ''; }
 }
 
 @keyframes floatBubble {
