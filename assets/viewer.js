@@ -447,12 +447,14 @@ false},easing:function(a,b,c,d,e){return d*Math.sqrt(1-(b=b/e-1)*b)+c}},a);this.
 			
 			if (scrollTop > 50) {
 				$header.css({
-					'padding': '12px 40px',
+					'padding-top': '9px',
+					'padding-bottom': '9px',
 					'box-shadow': '0 12px 40px rgba(0, 0, 0, 0.5)'
 				});
 			} else {
 				$header.css({
-					'padding': '20px 40px',
+					'padding-top': '12px',
+					'padding-bottom': '12px',
 					'box-shadow': '0 8px 32px rgba(0, 0, 0, 0.4)'
 				});
 			}
